@@ -19,6 +19,19 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.5.0] — 2026-08-01
+
+### Added
+
+- **Development workflow** in `AGENTS.md`: plan MD → branch implement → PR → CI green → merge
+- Plan system under `docs/plans/` (template + README)
+- **GitHub Actions CI** (`.github/workflows/ci.yml`) on PRs and `main`
+- `npm run typecheck`, `npm run test`, `npm run ci`
+- Vitest unit tests for geo, format, stats, AI JSON parse, location normalize
+- CI policy: extend tests as features land (documented in AGENTS.md)
+
+---
+
 ## [0.4.0] — 2026-08-01
 
 ### Added

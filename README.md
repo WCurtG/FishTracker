@@ -18,6 +18,21 @@ npm run web
 
 Then open the URL Expo prints (usually `http://localhost:8081`).
 
+## Development workflow
+
+1. Write a plan: `docs/plans/YYYY-MM-DD-title.md` (see template)
+2. Implement on a branch
+3. Open a PR to `main`
+4. **Merge only if CI is green** (`npm run ci` locally = GitHub Actions)
+
+```bash
+npm run typecheck   # TypeScript
+npm run test        # Vitest unit tests
+npm run ci          # both (required gate)
+```
+
+Details: `AGENTS.md`.
+
 ## What’s in this version
 
 - Catch list
