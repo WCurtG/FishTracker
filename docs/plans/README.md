@@ -11,6 +11,7 @@ docs/plans/YYYY-MM-DD-short-kebab-title.md
 Examples:
 
 - `docs/plans/2026-08-01-workflow-and-ci.md`
+- `docs/plans/2026-08-02-dockerize-fishtracker.md`
 - `docs/plans/2026-08-05-trip-grouping.md`
 
 ## Lifecycle

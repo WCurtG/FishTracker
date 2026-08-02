@@ -83,6 +83,7 @@ CI is a **living** gate. It must grow with the app.
 | TypeScript | `npm run typecheck` | No type errors (`tsc --noEmit`) |
 | Unit tests | `npm run test` | Pure logic via Vitest (`src/**/*.test.ts`) |
 | Secret guard | CI workflow step | Fail if `.env` is tracked |
+| Docker image (when workflow present) | `docker build -t fishtracker:ci .` | Dockerfile still builds |
 
 ### When you add a feature, also update CI
 
@@ -93,6 +94,7 @@ In the plan’s **CI impact** section, choose one and do it:
 | New pure util / stats / parsers | Add/extend `src/**/*.test.ts` |
 | New storage rules / validation | Unit tests for normalize/validate helpers |
 | New npm script needed for quality | Add script + call it from `npm run ci` and document in this table |
+| Dockerfile / nginx / compose changes | Ensure `docker build` job still passes |
 | New critical user flow (later) | Add job or step (e.g. lint, web export, e2e) and document here |
 | Dependencies | Ensure `npm ci` still works on Node 22 |
 
@@ -148,12 +150,26 @@ Expo SDK 57 docs: https://docs.expo.dev/versions/v57.0.0/
 export PATH="$HOME/.local/node/bin:$PATH"   # if Node lives under ~/.local/node
 
 npm install
-npm run web          # browser app
+npm run web          # browser app (host Node)
 npm run typecheck    # tsc --noEmit
 npm run test         # vitest
-npm run ci           # typecheck + test (same as GitHub Actions)
+npm run ci           # typecheck + test (same as GitHub Actions quality job)
+npm run export:web   # static web export → dist/
 npm start            # Expo all platforms
+
+# Docker
+docker compose up dev                              # dev with hot reload → :8081
+docker compose --profile prod up web-prod --build  # nginx prod image → :8080
+docker build -t fishtracker:local .                # production image only
 ```
+
+## Docker
+
+- Plan: `docs/plans/2026-08-02-dockerize-fishtracker.md`
+- **Dev:** `Dockerfile.dev` + compose service `dev` (bind-mount source, port 8081)
+- **Prod:** `Dockerfile` multi-stage (`expo export --platform web` → `dist` → nginx :80)
+- Do not copy `.env` into images; use compose `env_file` or build-args for `EXPO_PUBLIC_*`
+- Browser storage is client-side; containers do not persist catch data
 
 ## Coding conventions
 

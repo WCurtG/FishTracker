@@ -1,0 +1,23 @@
+# FishTracker development image (Expo web + hot reload)
+# Prefer: docker compose up dev
+# Or:     docker build -f Dockerfile.dev -t fishtracker:dev .
+
+FROM node:22-bookworm-slim
+
+WORKDIR /app
+
+ENV CI=1 \
+    EXPO_NO_TELEMETRY=1 \
+    EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0 \
+    CHOKIDAR_USEPOLLING=1 \
+    WATCHPACK_POLLING=true
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# Source is bind-mounted in compose; copy once for standalone runs
+COPY . .
+
+EXPOSE 8081
+
+CMD ["npx", "expo", "start", "--web", "--host", "0.0.0.0", "--port", "8081"]

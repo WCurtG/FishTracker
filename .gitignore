@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Docker local overrides (optional)
+docker-compose.override.yml
+
 # Native
 .kotlin/
 *.orig.*
