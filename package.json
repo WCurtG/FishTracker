@@ -1,6 +1,6 @@
 {
   "name": "fishtracker",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "main": "index.ts",
   "dependencies": {
     "@expo/metro-runtime": "~57.0.8",
@@ -16,13 +16,21 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ci": "npm run typecheck && npm run test",
+    "export:web": "expo export --platform web",
+    "docker:dev": "docker compose up dev",
+    "docker:prod": "docker compose --profile prod up web-prod --build"
   },
   "private": true
 }

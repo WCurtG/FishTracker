@@ -1,0 +1,36 @@
+# Dependencies & build output
+node_modules
+dist
+web-build
+.expo
+*.tsbuildinfo
+
+# Git / IDE
+.git
+.github
+.gitignore
+.vscode
+.idea
+*.swp
+.DS_Store
+
+# Secrets — never send to build context
+.env
+.env.*
+!.env.example
+
+# Docs & plans (not needed in image)
+docs
+*.md
+!README.md
+
+# Tests & tooling not required for prod export
+coverage
+vitest.config.ts
+**/*.test.ts
+scripts
+
+# Local / misc
+npm-debug.*
+yarn-error.*
+LICENSE

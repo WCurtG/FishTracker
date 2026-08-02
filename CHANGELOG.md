@@ -19,6 +19,35 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.6.0] — 2026-08-02
+
+### Added
+
+- **Docker** packaging for FishTracker (web)
+  - `Dockerfile` — multi-stage production (`expo export` → nginx)
+  - `Dockerfile.dev` — Expo web with hot reload
+  - `docker-compose.yml` — `dev` (default) + `web-prod` profile
+  - `nginx/default.conf` — static SPA hosting
+  - `.dockerignore`
+- npm scripts: `export:web`, `docker:dev`, `docker:prod`
+- README + AGENTS Docker docs
+- Plan: `docs/plans/2026-08-02-dockerize-fishtracker.md`
+
+---
+
+## [0.5.0] — 2026-08-01
+
+### Added
+
+- **Development workflow** in `AGENTS.md`: plan MD → branch implement → PR → CI green → merge
+- Plan system under `docs/plans/` (template + README)
+- **GitHub Actions CI** (`.github/workflows/ci.yml`) on PRs and `main`
+- `npm run typecheck`, `npm run test`, `npm run ci`
+- Vitest unit tests for geo, format, stats, AI JSON parse, location normalize
+- CI policy: extend tests as features land (documented in AGENTS.md)
+
+---
+
 ## [0.4.0] — 2026-08-01
 
 ### Added
